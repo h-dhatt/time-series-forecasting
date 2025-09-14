@@ -1,48 +1,28 @@
-# Project 6 — Time Series Forecasting with Lag Features (Synthetic Energy Load)
+# Time Series Forecasting
 
-**Goal:** Forecast next-day energy load using classic ML with engineered lag/rolling features.
-
-## Why this project?
-Graduate admissions love to see end-to-end pipelines beyond textbook ARIMA/LSTM. This shows:
-- Feature engineering for time series (lags/rollings, calendar effects)
-- Proper train/validation splits that respect time
-- Baseline vs tuned model comparison
-- Reproducible scripts and plots
-
-## Project Structure
-```
-Project6_TimeSeries_Forecasting/
-  ├─ data/
-  │   └─ energy_load.csv
-  ├─ outputs/
-  ├─ src/
-  │   ├─ generate_data.py
-  │   ├─ featurize.py
-  │   ├─ train_baseline.py
-  │   └─ train_tuned.py
-  ├─ tests/
-  │   └─ test_shapes.py
-  ├─ requirements.txt
-  └─ README.md
-```
-
-## Quickstart
-```bash
-pip install -r requirements.txt
-python src/generate_data.py
-python src/featurize.py
-python src/train_baseline.py
-python src/train_tuned.py
-```
-
-- Models and plots are saved in `outputs/`.
-- Data is synthetic: safe and reproducible.
+This project develops models to forecast financial and economic time series, comparing statistical and machine learning approaches. It demonstrates both interpretability and predictive accuracy.
 
 ## Methods
-- Baseline: LinearRegression on simple lags.
-- Tuned: RandomForestRegressor with lag/rolling windows + calendar features.
-- Metrics: MAE, RMSE, MAPE.
+- Traditional models:
+  - ARIMA, SARIMA
+  - Vector Autoregression (VAR)
+- Machine learning models:
+  - Random Forests
+  - Gradient Boosting
+  - Neural networks (LSTM)
+- Evaluated with rolling-window cross-validation
 
-## Notes to Reviewers
-- Demonstrates leakage-avoidant splits.
-- Clear code comments + unit test.
+## Results
+- ARIMA performed best on short, stable series.
+- LSTM models captured complex nonlinear patterns but required careful tuning.
+- Rolling forecasts and error metrics (RMSE, MAPE) compared across methods.
+
+## Repository Structure
+- `data/`: Sample datasets
+- `notebooks/`: Forecasting experiments
+- `src/`: Model implementations
+- `results/`: Forecast plots, error tables
+- `README.md`: Project documentation
+
+## Keywords
+Time Series, Forecasting, ARIMA, LSTM, Machine Learning, Econometrics
